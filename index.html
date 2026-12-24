@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerix Launcher — Minecraft: Java Edition, in your phone</title>
+<meta name="description" content="Aerix Launcher puts Minecraft: Java Edition on your Android phone — instances, eleven renderers, accounts & a full skin wardrobe, animated control themes and a content browser. Free, no sign-up, updates itself.">
+<meta name="theme-color" content="#07080d">
+<meta property="og:title" content="Aerix Launcher — Minecraft: Java Edition, in your phone">
+<meta property="og:description" content="Instances, eleven renderers, accounts & a full skin wardrobe, animated control themes — one APK, zero drama. Free forever.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div id="scrollBar" aria-hidden="true"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="topNav">
+  <div class="nav-inner">
+    <a class="logo" id="logoBtn" aria-label="Aerix Launcher — home"><img class="logo-badge logo-img" src="aerix-mark.png" alt="Aerix Launcher logo"><span class="logo-word">AER<em>I</em>X<small>LAUNCHER</small></span></a>
+    <ul class="nav-links">
+      <li><a href="#whatsnew">Drop Log</a></li>
+      <li><a href="#themes">Control Themes</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#creator">Creator</a></li>
+    </ul>
+    <a href="https://github.com/entitybrian69-bit/Aerix-launcher/releases/download/v2.6.3/Aerix-Launcher-2.6.3-arm64-v8a.apk" class="btn btn-primary btn-sm apk-link">↓ DOWNLOAD APK</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#whatsnew">Drop Log</a>
+  <a href="#themes">Control Themes</a>
+  <a href="#features">Features</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#walls">Wallpapers</a>
+  <a href="#creator">Creator</a>
+  <a href="https://github.com/entitybrian69-bit/Aerix-launcher/releases/download/v2.6.3/Aerix-Launcher-2.6.3-arm64-v8a.apk" class="apk-link">↓ Download APK (80.1 MB)</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<header id="hero">
+  <div class="hero-glow glow-a"></div>
+  <div class="hero-glow glow-b"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span> V2.6.3 — THE LATEST DROP</span>
+
+      <h1 class="headline">
+        <span class="row"><span class="word">MINECRAFT:</span></span>
+        <span class="row"><span class="word grad">JAVA EDITION,</span></span>
+        <span class="row"><span class="word outline">IN YOUR PHONE.</span></span>
+      </h1>
+
+      <p class="sub">Aerix Launcher runs <strong>real Minecraft: Java Edition</strong> on Android — <strong>instances</strong>, <strong>eleven renderers</strong>, <strong>accounts + a full skin wardrobe</strong>, <strong>animated control themes</strong> and a built-in content browser. One APK. <span class="hl">zero drama.</span></p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary btn-hero apk-link" href="https://github.com/entitybrian69-bit/Aerix-launcher/releases/download/v2.6.3/Aerix-Launcher-2.6.3-arm64-v8a.apk">↓ DOWNLOAD APK · 80.1 MB</a>
+        <a class="btn btn-ghost btn-hero" href="#whatsnew">what's new →</a>
+      </div>
+
+      <div class="meta-row">
+        <span><i>▸</i> ANDROID 6.0+</span>
+        <span><i>▸</i> ARM64-V8A BUILD</span>
+        <span><i>▸</i> V2.6.3</span>
+        <span><i>▸</i> FREE FOREVER</span>
+      </div>
+
+      <div class="proof">
+        <span><b id="dlCount">24,266</b> downloads on GitHub</span>
+        <div class="bar"><i id="proofBar"></i></div>
+        <span>signed ✦ updates in place</span>
+      </div>
+    </div>
+
+    <div class="hero-art-wrap" id="tiltZone">
+      <div class="hero-art" id="tiltCard">
+        <img src="shot-home.jpg" alt="Aerix Launcher dashboard — the home screen running over your world">
+        <div class="sticker sticker-pink">100% FREE ✦<br>NO SIGN-UP</div>
+        <div class="sticker sticker-lime">11<br>RENDERERS</div>
+        <div class="float-chip chip-1"><b>◆</b> 31 wallpapers &amp; clips</div>
+        <div class="float-chip chip-2"><b>◆</b> 1.7 – 1.21+ support</div>
+        <div class="float-chip chip-3"><b>◆</b> v2.6.3 stable</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>MINECRAFT JAVA ON ANDROID ✦ 1.7–1.21+ EVERY VERSION ✦ 11 RENDERERS ✦ ZERO SIGN-UP ✦ FULL SKIN WARDROBE ✦ CURSEFORGE + MODRINTH INSIDE ✦ FREE FOREVER ✦ NO TELEMETRY ✦ </span>
+    <span>MINECRAFT JAVA ON ANDROID ✦ 1.7–1.21+ EVERY VERSION ✦ 11 RENDERERS ✦ ZERO SIGN-UP ✦ FULL SKIN WARDROBE ✦ CURSEFORGE + MODRINTH INSIDE ✦ FREE FOREVER ✦ NO TELEMETRY ✦ </span>
+  </div>
+</div>
+
+<!-- ══════════ STATS ══════════ -->
+<section id="stats" aria-label="Aerix at a glance">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="stat-num"><span data-count="11">0</span></div><div class="stat-label">Renderers, one picker</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="11">0</span></div><div class="stat-label">Animated control themes</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="31">0</span></div><div class="stat-label">Wallpapers, photos &amp; clips</div></div>
+      <div class="stat"><div class="stat-num">1.7<small>→</small>1.21<small>+</small></div><div class="stat-label">Every Minecraft version</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHAT'S NEW / DROP LOG ══════════ -->
+<section id="whatsnew">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">// the latest game log</div>
+        <h2 class="title">WHAT 2.5.0<br><span class="grad3">ACTUALLY CHANGED</span></h2>
+      </div>
+      <p>Every release writes its own log. This is the previous one — the change you feel first, then the details that make it hold. The full history lives in the release notes.</p>
+    </div>
+
+    <div class="term reveal">
+      <div class="term-bar">
+        <span class="t-dot t-red"></span><span class="t-dot t-yel"></span><span class="t-dot t-grn"></span>
+        <span class="term-title">AERIX@LAUNCHER — RELEASE BUILD 2.5.0</span>
+        <span class="t-dot" style="background:transparent"></span>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><b>aerix@launcher</b>:~$ release-notes --current</div>
+
+        <div class="log-item"><span class="log-num">01</span><div><h4>The launcher is its own app now</h4><p>Aerix installs as <code>net.al.aerixlauncher</code> instead of borrowing the upstream package. Your instances and settings import on first launch — the old install stays as a rollback, and an update can never overwrite the app it copied from.</p></div></div>
+        <div class="log-item"><span class="log-num">02</span><div><h4>One memory ceiling, not two</h4><p>The launcher heap and the game heap are budgeted from the same device reading — a phone that was never going to grant 6 GB stops offering it. Devices that still can keep a <code>Try 6 GB anyway</code> override.</p></div></div>
+        <div class="log-item"><span class="log-num">03</span><div><h4>The A menu stays where you left it</h4><p>Releasing the A button inside the overlay keeps the menu in place. A hide now needs a 240&nbsp;ms hold below the system strip — a swipe past the top edge no longer blanks your controls mid-game.</p></div></div>
+        <div class="log-item"><span class="log-num">04</span><div><h4>Mouse aim &amp; cursors behave</h4><p>Scaled sensitivity and per-axis aim sensitivity are separate settings again, cursor skins apply to the overlay, the cursor-size slider actually works, and a recorded cursor plays back at the size it was drawn at.</p></div></div>
+        <div class="log-item"><span class="log-num">05</span><div><h4>Recordings you can find again</h4><p>Clips land in a library you import, share and delete from inside the launcher, with a recents row on Discover — and an interrupted take is kept as <code>-unfinished.mp4</code> instead of being thrown away.</p></div></div>
+        <div class="log-item"><span class="log-num">06</span><div><h4>2.4 — the FPS counter you control</h4><p>New FPS Counter tile in the A menu turns the readout on and off in-game, every pill message is short again and centred, and the Layout transparency slider fades every glass card so your wallpaper shows through.</p></div></div>
+        <div class="log-item"><span class="log-num">07</span><div><h4>2.3.3 — the key that should never have been public</h4><p>Releases were signed with a key committed to the repo, password beside it. That key is retired and banned in CI; releases now sign from a secret no clone can read. Updates install in place — worlds stay safe.</p></div></div>
+        <div class="log-item"><span class="log-num">08</span><div><h4>2.3.1 / 2.3.2 — the crashes players reported</h4><p>A display question asked from the wrong Context killed the launcher on start on Android 11+, and the runtime dialog crashed explaining a failed install. Both fixed — and the "missing Java" screen was ours, not your internet's.</p></div></div>
+
+        <div class="term-foot">
+          <span>MINOR RELEASE · 28 NOV 2026 · ANDROID 6.0+ · ARM64 / ARMV7 / UNIVERSAL</span>
+          <a href="https://github.com/entitybrian69-bit/Aerix-launcher/releases" target="_blank" rel="noopener">Read the full notes ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTROL THEMES ══════════ -->
+<section id="themes">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">// the stand-out feature</div>
+        <h2 class="title">CONTROLS THAT<br><span class="grad2">LOOK LIKE SOMETHING</span></h2>
+      </div>
+      <p>Open the control editor and scroll to <strong style="color:var(--text)">Control themes</strong>. The strip is the artwork itself — tap one and the control wears it, with its own press animation, haptic tick and key sound.</p>
+    </div>
+  </div>
+  <div class="strip reveal" aria-label="Control themes">
+    <div class="strip-track" id="themeTrack"></div>
+  </div>
+  <div class="container">
+    <div class="themes-foot reveal">
+      <span><b>MOVE IT</b> — freeze the motion</span>
+      <span><b>FEEL IT</b> — toggle the haptics</span>
+      <span><b>HEAR IT</b> — toggle the click</span>
+      <span>themes only change paint — <b>zero input delay</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">// everything in the box</div>
+        <h2 class="title">BUILT TO BE USED,<br><span class="grad3">NOT CONFIGURED</span></h2>
+      </div>
+      <p>No first-run wizard. No hidden paywall. No account you have to make for the launcher itself. Install it, tap Play, mine.</p>
+    </div>
+
+    <div class="feat-grid">
+      <article class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 8l8-4.5L20 8l-8 4.5L4 8z"/><path d="M4 8v8l8 4.5 8-4.5V8"/><path d="M12 12.5V20.5"/></svg></div>
+        <h3>Instances</h3>
+        <p>Vanilla, Fabric, Forge, NeoForge, Quilt and OptiFine — each instance keeps its own version, mods, renderer and settings, and shows its loader's own mark.</p>
+        <span class="feat-tag">per-instance settings</span>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M7 10.5h.01M11 10.5h.01M15 10.5h.01M7 14h10"/></svg></div>
+        <h3>Eleven Renderers</h3>
+        <p>Emesis is bundled and works almost everywhere. Zink, OpenLTW, GL4ES, SFPEW and the rest are one tap away when a device wants something else.</p>
+        <span class="feat-tag">auto fallback</span>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4.1-5.4 7-5.4s5.6 1.8 7 5.4"/></svg></div>
+        <h3>Accounts &amp; Skins</h3>
+        <p>Microsoft, Ely.by and offline accounts — each with its own skin, cape and Wide/Slim model, previewed on a character you can spin.</p>
+        <span class="feat-tag">skin wardrobe</span>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div>
+        <h3>Content Browser</h3>
+        <p>Search CurseForge and Modrinth for mods, modpacks, shaders and resource packs — and install them straight into the instance you're building.</p>
+        <span class="feat-tag">publisher artwork</span>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></svg></div>
+        <h3>Custom Controls</h3>
+        <p>Move, resize and restyle every button, add drawers and joysticks, import a <span class="mono" style="color:var(--lime);font-size:.9em">.json</span> layout from elsewhere — or start from the built-in pad.</p>
+        <span class="feat-tag">editor built in</span>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6L12 17.7 6.6 19.7l1.1-6-4.5-4.3 6.1-.8L12 3z"/></svg></div>
+        <h3>Look &amp; Feel</h3>
+        <p>25 photographs and six recorded HD clips, an accent that follows what you pick, and an in-game menu built around your character.</p>
+        <span class="feat-tag">no seams</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery" style="padding-top:2rem">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">// gallery</div>
+        <h2 class="title">WHAT IT <span class="grad2">ACTUALLY</span><br>LOOKS LIKE</h2>
+      </div>
+      <p>Six screens straight from the released build — no mockups, no renders. Tap any shot to blow it up.</p>
+    </div>
+
+    <div class="shots">
+      <figure class="shot reveal" data-full="shot-home.jpg">
+        <img src="shot-home.jpg" alt="Aerix Launcher dashboard with your world behind it" loading="lazy">
+        <figcaption class="shot-cap"><b>01 · Home</b><span>the dashboard, with your world behind it</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="shot-instances.jpg" style="transition-delay:.06s">
+        <img src="shot-instances.jpg" alt="New instance screen — pick a version and a loader" loading="lazy">
+        <figcaption class="shot-cap"><b>02 · New Instance</b><span>pick a version and a loader, and go</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="shot-renderer.jpg" style="transition-delay:.12s">
+        <img src="shot-renderer.jpg" alt="Renderer picker with twelve backends" loading="lazy">
+        <figcaption class="shot-cap"><b>03 · Renderers</b><span>twelve backends, one picker</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="shot-discover.jpg">
+        <img src="shot-discover.jpg" alt="Discover screen — mods, packs, shaders and resource packs" loading="lazy">
+        <figcaption class="shot-cap"><b>04 · Discover</b><span>mods, packs, shaders and resource packs</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="shot-accounts.jpg" style="transition-delay:.06s">
+        <img src="shot-accounts.jpg" alt="Accounts screen — Microsoft, Ely.by and offline with skins" loading="lazy">
+        <figcaption class="shot-cap"><b>05 · Skins</b><span>accounts, skins and capes in one place</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="shot-wallpapers.jpg" style="transition-delay:.12s">
+        <img src="shot-wallpapers.jpg" alt="Wallpapers screen — 25 photographs and 6 HD clips" loading="lazy">
+        <figcaption class="shot-cap"><b>06 · Wallpapers</b><span>25 photographs and 6 HD clips</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WALLPAPERS ══════════ -->
+<section id="walls" style="padding-top:2rem">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">// wallpapers &amp; clips</div>
+        <h2 class="title">SIX MOTIONS,<br><span class="grad3">RECORDED IN-GAME</span></h2>
+      </div>
+      <p>Full quality, downloaded on demand, looping over one or two seconds. Nothing is decoded while you play — they only run on the launcher screens.</p>
+    </div>
+
+    <div class="walls">
+      <figure class="wall reveal" data-full="hd-autumn-mountains.jpg"><img src="hd-autumn-mountains.jpg" alt="Autumn Mountains animated wallpaper" loading="lazy"><span class="wall-tag">4K</span><figcaption class="wall-name">Autumn Mountains</figcaption></figure>
+      <figure class="wall reveal" data-full="hd-butterfly-garden.jpg" style="transition-delay:.06s"><img src="hd-butterfly-garden.jpg" alt="Butterfly Garden animated wallpaper" loading="lazy"><span class="wall-tag">1440P</span><figcaption class="wall-name">Butterfly Garden</figcaption></figure>
+      <figure class="wall reveal" data-full="hd-sakura-field.jpg" style="transition-delay:.12s"><img src="hd-sakura-field.jpg" alt="Sakura Field animated wallpaper" loading="lazy"><span class="wall-tag">1440P</span><figcaption class="wall-name">Sakura Field</figcaption></figure>
+      <figure class="wall reveal" data-full="hd-flower-forest-train.jpg" style="transition-delay:.06s"><img src="hd-flower-forest-train.jpg" alt="Flower Forest Train animated wallpaper" loading="lazy"><span class="wall-tag">1440P</span><figcaption class="wall-name">Flower Forest Train</figcaption></figure>
+      <figure class="wall reveal" data-full="hd-night-sky.jpg" style="transition-delay:.12s"><img src="hd-night-sky.jpg" alt="Night Sky animated wallpaper" loading="lazy"><span class="wall-tag">1080P</span><figcaption class="wall-name">Night Sky</figcaption></figure>
+      <figure class="wall reveal" data-full="hd-wisteria-lake.jpg" style="transition-delay:.18s"><img src="hd-wisteria-lake.jpg" alt="Wisteria Lake animated wallpaper" loading="lazy"><span class="wall-tag">1080P</span><figcaption class="wall-name">Wisteria Lake</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CREATOR ══════════ -->
+<section id="creator" style="padding-top:2rem">
+  <div class="container">
+    <div class="kicker reveal">// creator · portfolio</div>
+    <h2 class="title reveal" style="margin-bottom:2rem">ONE PERSON,<br><span class="grad2">ON PURPOSE.</span></h2>
+
+    <div class="creator-panel reveal">
+      <figure class="creator-photo-wrap" data-full="aqib.jpg" tabindex="0" role="button" aria-label="Open Aqib Rizwan photo fullscreen">
+        <img class="creator-photo" src="aqib.jpg" alt="Aqib Rizwan — founder of Aerix Launcher" loading="lazy">
+        <img class="photo-stamp" src="aerix-mark.png" alt="" aria-hidden="true">
+        <span class="irl-tag">AQIB ✦ IRL</span>
+      </figure>
+
+      <div>
+        <h3 style="font-family:var(--disp);font-weight:800;font-size:1.5rem;letter-spacing:.02em">AQIB RIZWAN</h3>
+        <div class="role-line">Owner ✦ Core Developer ✦ Tester ✦ Maintainer</div>
+        <p class="creator-bio">Aerix isn't a studio product — it's designed, coded, tested on real phones and shipped by <strong>its owner</strong>. The person answering your issue is the person who wrote the screen you're asking about. Off the clock: building <strong>Discord bots</strong>, <strong>websites for brands &amp; businesses</strong>, and the occasional thing that goes viral at 2 AM.</p>
+
+        <div class="skill-chips">
+          <span class="skill"><i>▸</i> Programmer</span>
+          <span class="skill"><i>▸</i> Web Developer</span>
+          <span class="skill"><i>▸</i> Top-Notch Manager</span>
+          <span class="skill"><i>▸</i> Discord Bot Developer</span>
+        </div>
+
+        <div class="contact-row">
+          <a class="btn btn-mail" href="mailto:sheikz.aqib@gmail.com?subject=Business%20%2F%20Partnership%20%2F%20Website%20project">✉ BUSINESS &amp; PARTNERSHIPS</a>
+          <a class="btn btn-insta" href="https://www.instagram.com/_.sheikz.aqxb" target="_blank" rel="noopener">◉ @_.sheikz.aqxb</a>
+        </div>
+        <p class="copy-note">sheikz.aqib@gmail.com — for business, partnerships &amp; website work · tap the mail button or <button id="copyEmail" style="background:none;border:none;color:var(--cyan);font:inherit;cursor:pointer;text-decoration:underline;padding:0">copy the address</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DOWNLOAD ══════════ -->
+<section id="download">
+  <div class="container">
+    <div class="kicker reveal">// get aerix v2.6.3</div>
+    <h2 class="title reveal" style="margin-bottom:.8rem">ONE BUILD.<br><span class="grad3">80.1 MB. THAT'S IT.</span></h2>
+    <p class="reveal" style="color:var(--muted);max-width:36rem;margin-bottom:2.4rem">arm64-v8a — nearly every 64-bit phone made since 2016. No menus, no guessing. Everything you download comes straight from the GitHub release.</p>
+
+    <div class="dl-grid">
+      <div class="dl-card rec reveal">
+        <span class="rec-badge">★ 64-BIT · THE ONE</span>
+        <div class="dl-arch">arm64-v8a</div>
+        <div class="dl-file">Aerix-Launcher-2.6.3-arm64-v8a.apk</div>
+        <div class="dl-size">80.1 <small>MB</small></div>
+        <p class="dl-desc">64-bit phones — nearly every phone made since 2016. This is the one build we ship.</p>
+        <a class="dl-btn apk-link" href="https://github.com/entitybrian69-bit/Aerix-launcher/releases/download/v2.6.3/Aerix-Launcher-2.6.3-arm64-v8a.apk">↓ Download APK · 80.1 MB</a>
+      </div>
+    </div>
+
+    <div class="dl-fineprint reveal">
+      <span>SIGNED &amp; UPDATED IN PLACE</span>
+      <span><a href="https://github.com/entitybrian69-bit/Aerix-launcher/releases/latest/download/SHA256SUMS">SHA-256 checksums</a> · 24,266 downloads · updates in place</span>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust reveal">
+        <div class="trust-ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11v-6L12 2z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+        <div><h4>Free, no account to make</h4><p>Aerix has no sign-up of its own. Bring a Microsoft or Ely.by account, or play offline — nothing about you goes anywhere but the login you chose.</p></div>
+      </div>
+      <div class="trust reveal" style="transition-delay:.08s">
+        <div class="trust-ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></div>
+        <div><h4>Your data stays on your phone</h4><p>Instances, worlds, accounts and settings all live in the launcher's own storage. No telemetry, no analytics, no ads. Ever.</p></div>
+      </div>
+      <div class="trust reveal" style="transition-delay:.16s">
+        <div class="trust-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/></svg></div>
+        <div><h4>Updates itself</h4><p>The in-app updater reads the newest release, picks the build that matches your device and installs over the old one — your data untouched.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <div class="container">
+    <div class="foot-top">
+      <a class="logo" href="#hero" style="text-decoration:none;display:flex;align-items:center" aria-label="Aerix Launcher — back to top"><img class="foot-logo" src="aerix-logo.png" alt="Aerix Launcher — official logo"></a>
+      <div class="foot-links">
+        <a href="#whatsnew">Drop Log</a>
+        <a href="#themes">Themes</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/entitybrian69-bit/Aerix-launcher" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/entitybrian69-bit/Aerix-launcher/issues" target="_blank" rel="noopener">Report a bug</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AQIB RIZWAN · AERIX LAUNCHER — a community project built on caffeine in Pakistan ⚒<br>Minecraft is a trademark of Mojang Studios / Microsoft. Aerix Launcher is not affiliated with or endorsed by Mojang or Microsoft.</span>
+      <span>BUILT BY <a href="mailto:sheikz.aqib@gmail.com">SHEIKZ.AQIB@GMAIL.COM</a><br><a href="https://www.instagram.com/_.sheikz.aqxb" target="_blank" rel="noopener">INSTAGRAM — @_.SHEIKZ.AQXB</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-label="Image viewer"><img id="lightboxImg" alt="Aerix Launcher screenshot enlarged"></div>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
